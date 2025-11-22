@@ -1,0 +1,96 @@
+/* Custom styles for vertical footer */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Footer section spacing */
+.footer-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Hover effect for links */
+.hover-link {
+    position: relative;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.hover-link:hover {
+    color: #2563eb;
+    transform: translateX(4px);
+}
+
+.hover-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #2563eb;
+    transition: width 0.3s ease;
+}
+
+.hover-link:hover::after {
+    width: 100%;
+}
+
+.watermark {
+    position: fixed;     
+    top: 50%;             
+    left: 50%;            
+    transform: translate(-50%, -50%);
+    opacity: 0.15;        
+    pointer-events: none;
+    z-index: 9999;        
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .footer-section h3 {
+        font-size: 1.5rem;
+    }
+    
+    .footer-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+    }
+}
+
+/* Link grid responsive */
+@media (max-width: 480px) {
+    nav.grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smooth transitions for all interactive elements */
+a, button {
+    transition: all 0.3s ease;
+}
+
+/* Focus states for accessibility */
+a:focus, button:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
